@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import { AxolotlSticker } from './AxolotlSticker'
 import { PenguinSticker } from './PenguinSticker'
+import { DeerSticker } from './DeerSticker'
 import styles from './MascotJourney.module.css'
 import { useState, useEffect } from 'react'
 
@@ -42,6 +43,17 @@ export function MascotJourney() {
     [-10, 5, -15, 0]
   )
 
+  // Deer hopping gently from left-center to right-center
+  const deerY = useTransform(smoothProgress, [0.05, 0.95], ["18vh", "78vh"])
+  const deerX = useTransform(smoothProgress,
+    [0.05, 0.35, 0.65, 0.95],
+    ["84vw", "12vw", "82vw", "14vw"]
+  )
+  const deerRotate = useTransform(smoothProgress,
+    [0.05, 0.35, 0.65, 0.95],
+    [-8, 8, -6, 6]
+  )
+
   if (isMobile) return null // Hide complex scrolling mascots on mobile for performance
 
   return (
@@ -58,6 +70,13 @@ export function MascotJourney() {
         style={{ y: penguinY, x: penguinX, rotate: penguinRotate }}
       >
         <PenguinSticker className={styles.mascot} />
+      </motion.div>
+
+      <motion.div
+        className={styles.mascotWrapper}
+        style={{ y: deerY, x: deerX, rotate: deerRotate }}
+      >
+        <DeerSticker className={styles.mascot} />
       </motion.div>
     </div>
   )
