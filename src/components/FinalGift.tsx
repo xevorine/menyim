@@ -48,16 +48,18 @@ export function FinalGift({ photos, onViewMemories, onReplay }: Props) {
             📷 Lihat Semua Kenangan
           </button>
 
-          <a
-            href={giftContent.albumUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary"
-            id="btn-open-album"
-            aria-label="Open original Google Photos album in new tab"
-          >
-            🌐 Buka Album Asli
-          </a>
+          {giftContent.showAlbumButton && giftContent.albumUrl && (
+            <a
+              href={giftContent.albumUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+              id="btn-open-album"
+              aria-label="Open original Google Photos album in new tab"
+            >
+              🌐 Buka Album Asli
+            </a>
+          )}
 
           <button
             className="btn btn-ghost"

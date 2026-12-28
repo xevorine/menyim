@@ -8,9 +8,13 @@ import { RibbonUnwrap } from './RibbonUnwrap'
 import { Doodle } from './Doodles'
 import styles from './PersonalMessage.module.css'
 
-export function PersonalMessage() {
+interface Props {
+  onViewMemories?: () => void
+}
+
+export function PersonalMessage({ onViewMemories }: Props) {
   const ref = useRef<HTMLElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '0px 0px -100px 0px' })
+  const isInView = useInView(ref, { once: true })
   const shouldReduceMotion = useReducedMotion()
 
   // Split message into paragraphs
@@ -34,7 +38,7 @@ export function PersonalMessage() {
                   animate={isInView ? { opacity: 1 } : {}}
                   transition={{ delay: 0.8, duration: 0.6 }} // Delay until ribbon unwraps
                 >
-                  For {giftContent.recipientName},
+                  {giftContent.salutation ?? `Untuk ${giftContent.recipientName},`}
                 </motion.p>
                 <Doodle type="heart" color="#d4889a" style={{ position: 'absolute', right: -30, top: -10 }} />
               </div>
@@ -59,7 +63,7 @@ export function PersonalMessage() {
                 animate={isInView ? { opacity: 1 } : {}}
                 transition={{ delay: 1.0 + paragraphs.length * 0.15 + 0.3, duration: 0.6 }}
               >
-                Take care,<br />{giftContent.senderName}
+                {giftContent.closing ?? 'Jaga diri baik-baik,'}<br />{giftContent.senderName}
               </motion.p>
 
               <motion.div
@@ -73,6 +77,23 @@ export function PersonalMessage() {
             </motion.div>
           </RibbonUnwrap>
         </FloralFrame>
+
+        {onViewMemories && (
+          <motion.div
+            className={styles.actions}
+            initial={{ opacity: 0, y: 16 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: shouldReduceMotion ? 0 : 1.0 + paragraphs.length * 0.15 + 0.5, duration: 0.5 }}
+          >
+            <button
+              className="btn btn-primary"
+              onClick={onViewMemories}
+              id="btn-message-view-memories"
+            >
+              📷 Lihat Foto-Foto Kenangan
+            </button>
+          </motion.div>
+        )}
       </SectionReveal>
     </section>
   )

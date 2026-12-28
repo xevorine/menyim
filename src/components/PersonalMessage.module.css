@@ -63,3 +63,11 @@
   font-weight: 600;
 }
 
+.actions {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+

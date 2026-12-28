@@ -12,23 +12,30 @@ export const giftContent: GiftContent = {
 
   senderName: 'Xevorine',
 
-  openingTitle: 'A little something for you',
+  openingTitle: 'Satu pesan terakhir untukmu',
 
-  openingSubtitle: 'Click to open 🌸',
+  openingSubtitle: 'Klik untuk membuka 🌸',
 
-  personalMessage: `Hi Menyim,
+  salutation: 'hey lintang myra siva, or usually called menyim, or the one i used to call sayang',
 
-Thank you for being part of these little moments.
-I wanted to keep them here in one place, so they do not get lost over time.
+  personalMessage: `first, i want to say i'm sorry for falling short so many times, for the lack of effort, for all my mistakes, and i'm really sorry for crossing your boundaries way too far. i genuinely regret it and i'm truly sorry.
 
-Every photo on this page holds a small memory.
-Some are ordinary, some are funny, and some are simply nice to look back on.
+thank you for being my friend, and thank you for keeping me company during my early days in jakarta. because of you, i got to know jakarta better—where to hang out and all the good spots. thank you too for loving me that deeply, i'm really grateful i got to date you even if it didn't even last 2 months haha
 
-I hope this little collection makes you smile.`,
+honestly, i'm still a bit confused and don't fully understand why we broke up. if you're free and don't mind, could you let me know what really happened so i can understand and stop guessing on my own?
 
-  finalMessage: 'Every moment with you is a small memory to keep.',
+also, i don't know what you want moving forward—whether you still want to be regular friends or need some space first. whatever works best for you, i'll follow your lead.
+
+no pressure to reply right away, take your time. hope you're doing well.
+
+just so you know, i still love you—unless your heart is already with someone else.`,
+
+  closing: 'Take care,',
+
+  finalMessage: 'Terima kasih sudah pernah menjadi bagian dari cerita ini. Semoga langkahmu selalu baik.',
 
   albumUrl: 'https://drive.google.com/drive/folders/1iMkImsCALu-9Yzzs3cjZCKkt3joTe6q9?usp=sharing',
+  showAlbumButton: false,
 
   // Set to true once you've placed a file at public/audio/background-music.mp3
   audioEnabled: false,

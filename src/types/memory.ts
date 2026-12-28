@@ -30,9 +30,12 @@ export interface GiftContent {
   senderName: string
   openingTitle: string
   openingSubtitle: string
+  salutation?: string
   personalMessage: string
+  closing?: string
   finalMessage: string
-  albumUrl: string
+  albumUrl?: string
+  showAlbumButton?: boolean
   audioEnabled: boolean
   audioSrc: string
 }

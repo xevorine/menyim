@@ -102,21 +102,22 @@ export function HomePage() {
         <main key={animationCycleId}>
           <GrowingVines />
           <MascotJourney />
-          {/* Scene 2: Flower + first photos */}
+
+          {/* Scene 2: Personal message right after opening the envelope */}
+          <PersonalMessage onViewMemories={handleViewMemories} />
+
+          <PageCurlTransition />
+
+          {/* Scene 3: Flower + first photos */}
           <FlowerReveal photos={opening}/>
 
-          {/* Scene 3: Scattered memories board — all photos scattered everywhere */}
+          {/* Scene 4: Scattered memories board — all photos scattered everywhere */}
           <ScatteredMemoriesBoard memories={all}/>
 
           {/* Scene 5: Timeline — only when metadata exists */}
           {hasTimelineData && <MemoryTimeline memories={all}/>}
 
-          <PageCurlTransition />
-
-          {/* Scene 6: Personal message */}
-          <PersonalMessage/>
-
-          {/* Scene 7: Final gift */}
+          {/* Scene 6: Final gift */}
           <FinalGift
             photos={finalBouquet}
             onViewMemories={handleViewMemories}
