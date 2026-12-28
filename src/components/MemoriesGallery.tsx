@@ -81,6 +81,7 @@ const GalleryBlock = memo(function GalleryBlock({
   return (
     <motion.div
       ref={ref}
+      className={block.type !== 'single' ? styles.fullSpan : undefined}
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: 0.05 * (index % 8) }}

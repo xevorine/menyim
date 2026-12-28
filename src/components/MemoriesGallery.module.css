@@ -37,6 +37,14 @@
   gap: 2rem;
 }
 
+.grid > * {
+  min-width: 0;
+}
+
+.fullSpan {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 600px) {
   .grid {
     grid-template-columns: 1fr 1fr;
