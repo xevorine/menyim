@@ -1,4 +1,8 @@
 .section {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-ivory) 50%, var(--color-cream) 100%);
   padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 5vw, 3rem);
   position: relative;
@@ -67,6 +71,8 @@
   margin-top: 2.25rem;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   position: relative;
   z-index: 2;
 }

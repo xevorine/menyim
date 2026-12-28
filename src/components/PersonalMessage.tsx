@@ -10,9 +10,10 @@ import styles from './PersonalMessage.module.css'
 
 interface Props {
   onViewMemories?: () => void
+  onReplay?: () => void
 }
 
-export function PersonalMessage({ onViewMemories }: Props) {
+export function PersonalMessage({ onViewMemories, onReplay }: Props) {
   const ref = useRef<HTMLElement>(null)
   const isInView = useInView(ref, { once: true })
   const shouldReduceMotion = useReducedMotion()
@@ -78,20 +79,32 @@ export function PersonalMessage({ onViewMemories }: Props) {
           </RibbonUnwrap>
         </FloralFrame>
 
-        {onViewMemories && (
+        {(onViewMemories || onReplay) && (
           <motion.div
             className={styles.actions}
             initial={{ opacity: 0, y: 16 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: shouldReduceMotion ? 0 : 1.0 + paragraphs.length * 0.15 + 0.5, duration: 0.5 }}
           >
-            <button
-              className="btn btn-primary"
-              onClick={onViewMemories}
-              id="btn-message-view-memories"
-            >
-              📷 Lihat Foto-Foto Kenangan
-            </button>
+            {onViewMemories && (
+              <button
+                className="btn btn-primary"
+                onClick={onViewMemories}
+                id="btn-message-view-memories"
+              >
+                📷 Lihat Foto-Foto Kenangan
+              </button>
+            )}
+            {onReplay && (
+              <button
+                className="btn btn-ghost"
+                onClick={onReplay}
+                id="btn-message-replay"
+                aria-label="Replay from the beginning"
+              >
+                🔄 Ulangi
+              </button>
+            )}
           </motion.div>
         )}
       </SectionReveal>
