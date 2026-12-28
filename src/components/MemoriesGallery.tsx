@@ -12,135 +12,40 @@ interface Props {
   featuredIds: Set<string>
 }
 
-type LayoutBlock =
-  | { type: 'single'; memory: Memory; variant: PhotoVariant; rotation: number }
-  | { type: 'pair'; memories: [Memory, Memory] }
-  | { type: 'featured'; memory: Memory }
-  | { type: 'strip'; memories: Memory[] }
+const VARIANTS: PhotoVariant[] = ['polaroid', 'tape', 'torn', 'clean', 'circular']
+const ROTATIONS = [-3, -1.5, 0, 1.5, 3, -2, 2, 1, -1]
 
-function buildLayout(memories: Memory[], featuredIds: Set<string>): LayoutBlock[] {
-  const blocks: LayoutBlock[] = []
-  let i = 0
-
-  const VARIANTS: PhotoVariant[] = ['polaroid', 'tape', 'torn', 'clean', 'circular']
-  const ROTATIONS = [-4, -2, 0, 2, 4, -3, 3, 1, -1]
-
-  while (i < memories.length) {
-    const m = memories[i]
-    const isFeatured = featuredIds.has(m.id)
-
-    if (isFeatured) {
-      blocks.push({ type: 'featured', memory: m })
-      i++
-      continue
-    }
-
-    // Film strip of 3–4
-    if (i + 3 <= memories.length && blocks.length % 5 === 4) {
-      const stripCount = Math.min(4, memories.length - i)
-      blocks.push({ type: 'strip', memories: memories.slice(i, i + stripCount) })
-      i += stripCount
-      continue
-    }
-
-    // Pair layout every ~3 singles
-    if (i + 1 < memories.length && blocks.length % 3 === 2) {
-      blocks.push({ type: 'pair', memories: [memories[i], memories[i + 1]] })
-      i += 2
-      continue
-    }
-
-    // Single with variant cycle
-    const variantIdx = i % VARIANTS.length
-    const rotationIdx = i % ROTATIONS.length
-    blocks.push({
-      type: 'single',
-      memory: m,
-      variant: VARIANTS[variantIdx],
-      rotation: ROTATIONS[rotationIdx],
-    })
-    i++
-  }
-
-  return blocks
-}
-
-// Lazy-rendered block that only mounts when in view
-const GalleryBlock = memo(function GalleryBlock({
-  block,
+// Lazy-rendered item that animates when in view
+const GalleryItem = memo(function GalleryItem({
+  memory,
   index,
+  isFeatured,
   onPhotoClick,
 }: {
-  block: LayoutBlock
+  memory: Memory
   index: number
+  isFeatured: boolean
   onPhotoClick: (memory: Memory) => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '0px 0px -100px 0px' })
+  const isInView = useInView(ref, { once: true, margin: '0px 0px -60px 0px' })
+  const variant = isFeatured ? 'polaroid' : VARIANTS[index % VARIANTS.length]
+  const rotation = isFeatured ? 0 : ROTATIONS[index % ROTATIONS.length]
 
   return (
     <motion.div
       ref={ref}
-      className={block.type !== 'single' ? styles.fullSpan : undefined}
-      initial={{ opacity: 0, y: 24 }}
+      className={styles.masonryItem}
+      initial={{ opacity: 0, y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: 0.05 * (index % 8) }}
+      transition={{ duration: 0.45, delay: 0.03 * (index % 6) }}
     >
-      {block.type === 'single' && (
-        <div className={styles.singleBlock}>
-          <MemoryPolaroid
-            memory={block.memory}
-            variant={block.variant}
-            rotation={block.rotation}
-            onClick={() => onPhotoClick(block.memory)}
-          />
-        </div>
-      )}
-
-      {block.type === 'featured' && (
-        <div className={styles.featuredBlock}>
-          <MemoryPolaroid
-            memory={block.memory}
-            variant="clean"
-            rotation={0}
-            onClick={() => onPhotoClick(block.memory)}
-          />
-          {(block.memory.caption || block.memory.date) && (
-            <div className={styles.featuredCaption}>
-              {block.memory.caption && <p className="script">{block.memory.caption}</p>}
-              {block.memory.date && <small>{block.memory.date}</small>}
-            </div>
-          )}
-        </div>
-      )}
-
-      {block.type === 'pair' && (
-        <div className={styles.pairBlock}>
-          {block.memories.map((m, pi) => (
-            <MemoryPolaroid
-              key={m.id}
-              memory={m}
-              variant="polaroid"
-              rotation={pi === 0 ? -3 : 3}
-              onClick={() => onPhotoClick(m)}
-            />
-          ))}
-        </div>
-      )}
-
-      {block.type === 'strip' && (
-        <div className={styles.stripBlock}>
-          {block.memories.map(m => (
-            <MemoryPolaroid
-              key={m.id}
-              memory={m}
-              variant="clean"
-              rotation={0}
-              onClick={() => onPhotoClick(m)}
-            />
-          ))}
-        </div>
-      )}
+      <MemoryPolaroid
+        memory={memory}
+        variant={variant}
+        rotation={rotation}
+        onClick={() => onPhotoClick(memory)}
+      />
     </motion.div>
   )
 })
@@ -167,8 +72,6 @@ export function MemoriesGallery({ memories, featuredIds }: Props) {
     )
   }
 
-  const blocks = buildLayout(memories, featuredIds)
-
   return (
     <section className={styles.gallery} aria-label="Memory gallery">
       <div className={styles.header}>
@@ -177,12 +80,13 @@ export function MemoriesGallery({ memories, featuredIds }: Props) {
         <img src={publicPath('flowers/babys-breath.svg')} alt="" aria-hidden="true" className={styles.headerFlower + ' ' + styles.headerFlowerRight}/>
       </div>
 
-      <div className={styles.grid}>
-        {blocks.map((block, i) => (
-          <GalleryBlock
-            key={i}
-            block={block}
+      <div className={styles.masonry}>
+        {memories.map((memory, i) => (
+          <GalleryItem
+            key={memory.id}
+            memory={memory}
             index={i}
+            isFeatured={featuredIds.has(memory.id)}
             onPhotoClick={handlePhotoClick}
           />
         ))}

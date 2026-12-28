@@ -1,6 +1,8 @@
 .page {
   min-height: 100dvh;
   background: var(--color-cream);
+  position: relative;
+  overflow-x: clip;
 }
 
 .header {

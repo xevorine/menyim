@@ -2,6 +2,9 @@ import { useNavigate } from 'react-router-dom'
 import { useMemories } from '../hooks/useMemories'
 import { MemoriesGallery } from '../components/MemoriesGallery'
 import { MemoryLightbox } from '../components/MemoryLightbox'
+import { GrowingVines } from '../components/GrowingVines'
+import { MascotJourney } from '../components/MascotJourney'
+import { PetalLayer } from '../components/PetalLayer'
 import { useState, useCallback } from 'react'
 import type { Memory } from '../types/memory'
 import styles from './MemoriesPage.module.css'
@@ -20,6 +23,10 @@ export function MemoriesPage() {
 
   return (
     <div className={styles.page}>
+      <PetalLayer count={12} />
+      <GrowingVines />
+      <MascotJourney />
+
       {/* Header */}
       <header className={styles.header}>
         <button
